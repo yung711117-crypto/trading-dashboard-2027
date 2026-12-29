@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暴利 2027 模擬交易 Dashboard</title>
+<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+<style>
+  .up{color:#e5484d}.dn{color:#30a46c}
+  .tab[aria-selected="true"]{background:var(--primary);color:var(--primary-foreground)}
+</style>
+<style>
+:root{--background:#0b0d12;--card:#151922;--border:#262c38;--card-border:#262c38;--foreground:#e8eaf0;
+--muted-foreground:#8b93a7;--primary:#6e8bff;--primary-foreground:#fff;--secondary:#232a38;--link:#8fa6ff;--chart-1:#6e8bff}
+@media (prefers-color-scheme: light){:root{--background:#f5f6fa;--card:#fff;--border:#e3e6ee;--card-border:#e3e6ee;
+--foreground:#141821;--muted-foreground:#5d6577;--secondary:#eef0f6;--link:#3651d6}}
+body{font-family:-apple-system,"PingFang HK","Noto Sans TC",sans-serif;font-size:14px;margin:0}
+</style></head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+<script id="state" type="application/json">{"meta": {"name": "暴利 2027 模擬倉", "start_capital": 100000, "start_date": "2026-12-30 01:30 HKT", "target_date": "2027-12-31", "target_multiple": 3, "currency": "USD", "fx": {"USDJPY": 162.7}, "mode": "AI 按新聞自由交易（只限 8 隻股，只做多，不用槓桿，慎重：每日最多 10 次交易）", "max_trades_per_day": 10, "schedule": ["每日 08:00 HKT（美股收市後檢討）", "每日 23:00 HKT（美股開市前後決策）"], "updated": "2026-12-30 01:38 HKT"}, "cash": 25033.649999999998, "realized_pnl": 0, "positions": {"AGLT": {"shares": 1959.0, "avg_cost": 15.31, "stop": 12.9, "target": 22.0}, "ANT": {"shares": 159.0, "avg_cost": 157.14, "stop": 139.0, "target": 185.0}, "SPCX": {"shares": 130.0, "avg_cost": 153.76, "stop": 142.0, "target": 175.0}}, "universe": [{"ticker": "AGLT", "name": "Agility Robotics", "ccy": "USD", "price": 15.31, "chg_pct": -3.5, "trend": "趨勢向上", "momentum": 130, "m1": 205, "m3": null, "vs_ma": 60, "ma_label": "vs 33日線", "note": "人形機械人純概念股；CES 1/6-9 發布 Digit 5；已披露 >$3億 有條件訂單"}, {"ticker": "ANT", "name": "Anthropic", "ccy": "USD", "price": 157.14, "chg_pct": 1.9, "trend": "趨勢向上", "momentum": 69, "m1": 77, "m3": null, "vs_ma": 32, "ma_label": "vs 23日線", "note": "IPO $83 後持續強勢；1/5 有 3.03 億股解禁"}, {"ticker": "SPCX", "name": "SpaceX", "ccy": "USD", "price": 153.76, "chg_pct": -0.5, "trend": "趨勢向上", "momentum": 14, "m1": 21, "m3": 6, "vs_ma": 9, "ma_label": "vs 50日線", "note": "企穩 50 日線上；Trump Accounts 派股帶來散戶基礎"}, {"ticker": "GOOGL", "name": "Alphabet", "ccy": "USD", "price": 287.86, "chg_pct": -0.8, "trend": "趨勢轉弱", "momentum": -5, "m1": 6, "m3": -15, "vs_ma": -1, "ma_label": "vs 50日線", "note": "12/24-25 網絡入侵事件；貼近 50 日線"}, {"ticker": "MRVL", "name": "Marvell", "ccy": "USD", "price": 159.96, "chg_pct": -1.2, "trend": "趨勢轉弱", "momentum": -6, "m1": 24, "m3": -36, "vs_ma": -6, "ma_label": "vs 50日線", "note": "晶片出口法 1/1 生效；管理層 12 月有減持"}, {"ticker": "SKHY", "name": "SK hynix ADR", "ccy": "USD", "price": 120.05, "chg_pct": -1.2, "trend": "趨勢轉弱", "momentum": -12, "m1": 9, "m3": -33, "vs_ma": -9, "ma_label": "vs 50日線", "note": "HBM4E 12/26 量產（基本面正面）但晶片板塊受壓"}, {"ticker": "NVDA", "name": "NVIDIA", "ccy": "USD", "price": 141.37, "chg_pct": -0.3, "trend": "趨勢轉弱", "momentum": -22, "m1": -5, "m3": -38, "vs_ma": -15, "ma_label": "vs 50日線", "note": "Blackwell 禁售中國 1/1 生效；年初至今 -24%"}, {"ticker": "Kioxia", "name": "Kioxia (285A.T)", "ccy": "JPY", "price": 8724, "chg_pct": 1.9, "trend": "趨勢轉弱", "momentum": -26, "m1": 1, "m3": -54, "vs_ma": -13, "ma_label": "vs 50日線", "note": "¥2.2兆回購 + 計劃美國上市；3個月 -54%"}], "trades": [{"time": "2026-12-30 01:38 HKT", "side": "BUY", "ticker": "AGLT", "shares": 1959.0, "price": 15.31, "value": 29992.29, "reason": "動量最強+CES Digit 5 催化劑，回調後入場"}, {"time": "2026-12-30 01:38 HKT", "side": "BUY", "ticker": "ANT", "shares": 159.0, "price": 157.14, "value": 24985.26, "reason": "趨勢向上，首批解禁有承接；因1/5解禁控制倉位25%"}, {"time": "2026-12-30 01:38 HKT", "side": "BUY", "ticker": "SPCX", "shares": 130.0, "price": 153.76, "value": 19988.8, "reason": "企穩50日線，較低波幅平衡組合"}], "equity": [{"time": "2026-12-30 01:38 HKT", "value": 100000}, {"time": "2026-12-30 01:38 HKT", "value": 100000.0}], "analyses": [{"session": "首次建倉", "title": "建倉：重注 AI/機械人強勢股，晶片股觀望，留 25% 現金", "market_view": "12/28 美國《出口管制現代化法案》成為法律（1/1 生效，禁 Blackwell 賣中國），晶片股連日受壓；同時資金仍追捧有獨立催化劑嘅新上市 AI 龍頭（ANT、SPCX、AGLT）。動量分化極大：上市新股動量 +14%~+130%，晶片股全部跌穿 50 日線。", "news": [{"title": "Agility Robotics stock tumbles 11% ahead of a major January reveal", "source": "Yahoo Finance 12/29", "url": "https://malaysia.news.yahoo.com/agility-robotics-stock-tumbles-11-023700608.html", "impact": "AGLT 獲利回吐，但 CES（1/6-9）發布 Digit 5，催化劑仲喺前面 → 偏好"}, {"title": "Agility Robotics Cools Off: Humanoid Rally Takes a Breather", "source": "Kalkine 12/29", "url": "https://kalkine.com/news/technology/agility-robotics-nasdaqaglt-cools-off-humanoid-rally-takes-a-breather-after-holiday-spike", "impact": "12/16 披露 >$3 億 Digit 5 有條件訂單 → 基本面支持"}, {"title": "Anthropic Stock $155: 303 Million Shares Unlock on 5 January", "source": "FinanceFeeds 12/29", "url": "https://financefeeds.com/anthropic-ant-stock-155-tuesday-303-million-shares-unlock-january-5-bull-162-bear-140/", "impact": "ANT 1/5 第二批解禁 → 中性偏淡，倉位唔好太大"}, {"title": "Anthropic Survived Its First Big Lockup Expiration", "source": "Nasdaq 12/15", "url": "https://www.nasdaq.com/articles/anthropic-survived-its-first-big-lockup-expiration-stock-buy-end-year", "impact": "首批解禁冇跌 → 市場承接力強"}, {"title": "SpaceX Shares Now in the Hands of 9.2 Million American Children", "source": "SpaceX IR 12/21", "url": "https://ir.spacex.com/updates/releases-details/2026/SpaceX-Shares-Now-in-the-Hands-of-9-2-Million-American-Children-2026-uB7Rhg_vGQ/default.aspx", "impact": "SPCX 散戶持股基礎擴大，企穩 50 日線 → 偏好"}, {"title": "NVIDIA Already Took a $4.5B Hit From China Restrictions — watch Jan 1", "source": "24/7 Wall St 12/29", "url": "https://247wallst.com/investing/2026/12/29/nvidia-already-took-a-4-5-billion-hit-from-china-restrictions-anyone-investing-in-the-stock-needs-to-watch-jan-1/", "impact": "晶片板塊（NVDA/MRVL/SKHY/Kioxia）短期利淡，中國可能報復 → 觀望"}, {"title": "SK hynix ADRs fell 2.37% as chip stocks sold off", "source": "Kalkine 12/29", "url": "https://kalkine.com/news/technology/sk-hynix-nasdaqskhy-adrs-edge-up-after-mondays-24-drop", "impact": "HBM4E 量產係正面，但趨勢未扭轉 → 等企返 50 日線"}, {"title": "Google cyber intrusion Dec 24–25 (Robinhood news feed)", "source": "Robinhood 12/29", "url": "https://robinhood.com/us/en/stocks/GOOG/", "impact": "GOOGL 有事件風險，動量 -5% → 觀望"}], "decisions": [{"action": "買入", "ticker": "AGLT 1,959股 @15.31（30%）", "why": "動量全組最強（+130%），回調 ~14% 後喺 CES 催化劑前入場；止蝕 12.90，目標 22"}, {"action": "買入", "ticker": "ANT 159股 @157.14（25%）", "why": "趨勢向上、首批解禁已證明有承接；因 1/5 解禁只落 25%，跌穿 139 止蝕"}, {"action": "買入", "ticker": "SPCX 130股 @153.76（20%）", "why": "唯一企穩 50 日線嘅非晶片大型股，波幅較低作平衡；止蝕 142"}, {"action": "觀望", "ticker": "NVDA / MRVL / SKHY / Kioxia / GOOGL", "why": "全部跌穿 50 日線兼有政策逆風；等 1/1 出口法生效後反應先決定"}], "reasoning": "目標係 2027 年底前 3 倍（暴利），需要集中火力喺最強動量 + 有催化劑嘅股票，而唔係平均分散。\n但用戶要求慎重，所以：① 唔用槓桿；② 留 25% 現金作為晶片股超賣反彈或 ANT 解禁後加倉嘅彈藥；③ 每隻都設硬止蝕，單一持倉最大虧損約 5% 總資產。\n今日只用 3 次交易（上限 10 次）。", "risks": "AGLT 波幅極大（單日 ±10% 常見），CES 若令人失望可急跌；ANT 1/5 解禁 3.03 億股；中國對出口法嘅報復可能拖累整體科技股。", "next_watch": "08:00 HKT：檢視 12/29 收市及盤後新聞。重點：1/1 出口法生效前後晶片股反應、ANT 解禁前走勢、AGLT CES 前炒作。", "time": "2026-12-30 01:38 HKT", "equity": 100000.0}]}</script>
+<div class="max-w-6xl mx-auto p-3 sm:p-5 space-y-4">
+  <header class="flex flex-wrap items-end justify-between gap-2">
+    <div>
+      <h1 class="text-xl font-bold" id="title">模擬交易</h1>
+      <p class="text-xs text-[var(--muted-foreground)]" id="mode"></p>
+    </div>
+    <p class="text-xs text-[var(--muted-foreground)]">最後更新：<span id="updated"></span></p>
+  </header>
+
+  <section class="grid grid-cols-2 md:grid-cols-5 gap-3" id="kpis"></section>
+
+  <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+    <div class="flex justify-between text-xs text-[var(--muted-foreground)] mb-1"><span>目標進度（2027-12-31 前 <span id="tm"></span>x）</span><span id="prog"></span></div>
+    <div class="h-2 rounded bg-[var(--border)] overflow-hidden"><div id="bar" class="h-2 bg-[var(--primary)]" style="width:0"></div></div>
+  </section>
+
+  <nav class="flex gap-2 overflow-x-auto whitespace-nowrap text-sm">
+    <button class="tab px-3 py-1 rounded-full border border-[var(--border)]" data-t="ov" aria-selected="true">總覽</button>
+    <button class="tab px-3 py-1 rounded-full border border-[var(--border)]" data-t="an">分析日誌</button>
+    <button class="tab px-3 py-1 rounded-full border border-[var(--border)]" data-t="tr">交易紀錄</button>
+  </nav>
+
+  <div id="ov" class="pane space-y-4">
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+      <h2 class="font-semibold mb-2">資產曲線</h2>
+      <div id="chart" class="w-full"></div>
+    </section>
+    <section class="grid md:grid-cols-2 gap-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 overflow-x-auto">
+        <h2 class="font-semibold mb-2">持倉</h2>
+        <table class="w-full text-sm"><thead class="text-xs text-[var(--muted-foreground)]"><tr><th class="text-left">股票</th><th class="text-right">股數</th><th class="text-right">成本</th><th class="text-right">現價</th><th class="text-right">盈虧</th><th class="text-right">佔比</th><th class="text-right">止蝕</th></tr></thead><tbody id="pos"></tbody></table>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <h2 class="font-semibold mb-2">最新分析</h2>
+        <div id="latest" class="text-sm space-y-2"></div>
+      </div>
+    </section>
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+      <h2 class="font-semibold mb-2">觀察名單（8 隻）</h2>
+      <div id="uni" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+    </section>
+  </div>
+  <div id="an" class="pane hidden space-y-3"></div>
+  <div id="tr" class="pane hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 overflow-x-auto">
+    <table class="w-full text-sm"><thead class="text-xs text-[var(--muted-foreground)]"><tr><th class="text-left">時間</th><th>動作</th><th class="text-left">股票</th><th class="text-right">股數</th><th class="text-right">價格</th><th class="text-right">金額</th><th class="text-left pl-3">原因</th></tr></thead><tbody id="trades"></tbody></table>
+  </div>
+  <p class="text-xs text-[var(--muted-foreground)]">⚠️ 純模擬交易，不構成投資建議。分析由 AI 於每日 08:00 及 23:00 HKT 先搜集當日新聞再作出。</p>
+</div>
+<script>
+const S = JSON.parse(document.getElementById('state').textContent || '{}');
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (n, d=2) => Number(n).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
+const cls = n => n > 0 ? 'up' : n < 0 ? 'dn' : '';
+const pct = n => (n > 0 ? '+' : '') + fmt(n, 1) + '%';
+const U = Object.fromEntries((S.universe||[]).map(u => [u.ticker, u]));
+const fx = S.meta?.fx?.USDJPY || 1;
+const usd = (t, p) => U[t]?.ccy === 'JPY' ? p / fx : p;
+function render() {
+  if (!S.meta) return;
+  const m = S.meta, start = m.start_capital;
+  const posVal = Object.entries(S.positions).reduce((a,[t,p]) => a + p.shares*usd(t,U[t].price), 0);
+  const eq = S.cash + posVal, ret = (eq/start - 1)*100;
+  const today = (S.meta.updated||'').slice(0,10);
+  const tToday = S.trades.filter(x => x.time.slice(0,10) === today).length;
+  const days = Math.max(0, Math.ceil((new Date(m.target_date) - new Date())/864e5));
+  $('title').textContent = m.name; $('mode').textContent = m.mode; $('updated').textContent = m.updated;
+  const k = [['總資產', '$'+fmt(eq)], ['總回報', `<span class="${cls(ret)}">${pct(ret)}</span>`], ['現金', '$'+fmt(S.cash)+` <span class="text-xs text-[var(--muted-foreground)]">${fmt(S.cash/eq*100,0)}%</span>`], ['今日交易', `${tToday} / ${m.max_trades_per_day||10}`], ['距目標日', days + ' 日']];
+  $('kpis').innerHTML = k.map(([a,b]) => `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-xs text-[var(--muted-foreground)]">${a}</div><div class="text-lg font-semibold tabular-nums">${b}</div></div>`).join('');
+  $('tm').textContent = m.target_multiple;
+  const prog = Math.max(0, Math.min(100, (eq - start)/(start*(m.target_multiple-1))*100));
+  $('prog').textContent = `$${fmt(eq,0)} / $${fmt(start*m.target_multiple,0)}（${fmt(prog,1)}%）`; $('bar').style.width = prog + '%';
+  $('pos').innerHTML = Object.entries(S.positions).map(([t,p]) => { const u=U[t], pl=(u.price/p.avg_cost-1)*100, v=p.shares*usd(t,u.price);
+    return `<tr class="border-t border-[var(--border)]"><td class="py-1 font-semibold">${t}</td><td class="text-right tabular-nums">${fmt(p.shares,0)}</td><td class="text-right tabular-nums">${fmt(p.avg_cost)}</td><td class="text-right tabular-nums">${fmt(u.price)}</td><td class="text-right tabular-nums ${cls(pl)}">${pct(pl)}<div class="text-xs">$${fmt((u.price-p.avg_cost)*p.shares/(u.ccy==='JPY'?fx:1),0)}</div></td><td class="text-right tabular-nums">${fmt(v/eq*100,0)}%</td><td class="text-right tabular-nums text-xs">${p.stop?fmt(p.stop):'-'}${p.target?`<div class="text-[var(--muted-foreground)]">🎯${fmt(p.target)}</div>`:''}</td></tr>`; }).join('') || '<tr><td colspan="7" class="py-2 text-[var(--muted-foreground)]">未有持倉</td></tr>';
+  $('uni').innerHTML = S.universe.map(u => { const held = S.positions[u.ticker];
+    return `<div class="border border-[var(--border)] rounded-lg p-2 ${held?'ring-1 ring-[var(--primary)]':''}"><div class="flex justify-between"><span class="font-semibold">${u.ticker} ${held?'<span class="text-xs">●持有</span>':''}</span><span class="text-xs px-2 rounded-full bg-[var(--secondary)]">${esc(u.trend)}</span></div>
+    <div class="flex justify-between items-baseline"><span class="text-xs text-[var(--muted-foreground)]">${esc(u.name)}</span><span class="tabular-nums">${u.ccy==='JPY'?'¥'+fmt(u.price,0):'$'+fmt(u.price)} <span class="text-xs ${cls(u.chg_pct)}">${pct(u.chg_pct)}</span></span></div>
+    <div class="text-xs grid grid-cols-3 gap-1 mt-1"><span>動量 <b class="${cls(u.momentum)}">${pct(u.momentum)}</b></span><span>1M <b class="${cls(u.m1)}">${pct(u.m1)}</b></span><span>${esc(u.ma_label)} <b class="${cls(u.vs_ma)}">${pct(u.vs_ma)}</b></span></div>
+    <p class="text-xs text-[var(--muted-foreground)] mt-1">${esc(u.note)}</p></div>`; }).join('');
+  const card = (a, open) => `<details class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3" ${open?'open':''}><summary class="cursor-pointer"><span class="text-xs px-2 rounded-full bg-[var(--secondary)] mr-2">${esc(a.session)}</span><b>${esc(a.title)}</b> <span class="text-xs text-[var(--muted-foreground)]">${esc(a.time)} · 資產 $${fmt(a.equity,0)}</span></summary>
+    <div class="mt-2 space-y-2 text-sm">
+      <div><h3 class="text-xs font-semibold text-[var(--muted-foreground)]">市場觀點</h3><p>${esc(a.market_view)}</p></div>
+      <div><h3 class="text-xs font-semibold text-[var(--muted-foreground)]">當日新聞</h3><ul class="list-disc pl-5">${(a.news||[]).map(n=>`<li><a class="text-[var(--link)]" href="${esc(n.url)}" target="_blank">${esc(n.title)}</a> <span class="text-xs text-[var(--muted-foreground)]">${esc(n.source)}</span> — <span class="text-xs">${esc(n.impact)}</span></li>`).join('')}</ul></div>
+      <div><h3 class="text-xs font-semibold text-[var(--muted-foreground)]">交易決定</h3><ul class="pl-1">${(a.decisions||[]).map(d=>`<li>• <b>${esc(d.action)}</b> ${esc(d.ticker||'')}：${esc(d.why)}</li>`).join('')}</ul></div>
+      <div><h3 class="text-xs font-semibold text-[var(--muted-foreground)]">點解咁做</h3><p class="whitespace-pre-line">${esc(a.reasoning)}</p></div>
+      <div><h3 class="text-xs font-semibold text-[var(--muted-foreground)]">風險 / 下次留意</h3><p class="whitespace-pre-line">${esc(a.risks)}</p><p class="whitespace-pre-line text-[var(--muted-foreground)]">${esc(a.next_watch)}</p></div>
+    </div></details>`;
+  $('an').innerHTML = S.analyses.map((a,i) => card(a, i===0)).join('') || '<p class="text-[var(--muted-foreground)]">未有分析</p>';
+  const a0 = S.analyses[0];
+  $('latest').innerHTML = a0 ? `<p class="text-xs text-[var(--muted-foreground)]">${esc(a0.session)} · ${esc(a0.time)}</p><p class="font-semibold">${esc(a0.title)}</p><p>${esc(a0.market_view)}</p><ul>${(a0.decisions||[]).map(d=>`<li>• <b>${esc(d.action)}</b> ${esc(d.ticker||'')}</li>`).join('')}</ul>` : '未有分析';
+  $('trades').innerHTML = S.trades.slice().reverse().map(x => `<tr class="border-t border-[var(--border)] align-top"><td class="py-1 text-xs whitespace-nowrap">${esc(x.time)}</td><td class="text-center font-semibold ${x.side==='BUY'?'up':'dn'}">${x.side==='BUY'?'買入':'賣出'}</td><td>${x.ticker}</td><td class="text-right tabular-nums">${fmt(x.shares,0)}</td><td class="text-right tabular-nums">${fmt(x.price)}</td><td class="text-right tabular-nums">$${fmt(x.value,0)}</td><td class="pl-3 text-xs">${esc(x.reason)}</td></tr>`).join('') || '<tr><td colspan="7" class="py-2">未有交易</td></tr>';
+  drawChart(start, eq);
+}
+function drawChart(start, eq) {
+  const pts = (S.equity||[]).map(e => e.value);
+  if (!pts.length || pts[pts.length-1] !== eq) pts.push(eq);
+  if (pts.length === 1) pts.unshift(start);
+  const W = $('chart').clientWidth || 600, H = 180, P = 30;
+  const lo = Math.min(start, ...pts)*0.98, hi = Math.max(start, ...pts)*1.02;
+  const x = i => P + i*(W-2*P)/(pts.length-1), y = v => H-P - (v-lo)/(hi-lo)*(H-2*P);
+  const d = pts.map((v,i) => (i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('');
+  $('chart').innerHTML = `<svg width="100%" viewBox="0 0 ${W} ${H}"><line x1="${P}" x2="${W-P}" y1="${y(start)}" y2="${y(start)}" stroke="var(--border)" stroke-dasharray="4"/><text x="${P}" y="${y(start)-4}" font-size="12" fill="var(--muted-foreground)">起始 $${fmt(start,0)}</text><path d="${d}" fill="none" stroke="var(--chart-1)" stroke-width="2"/><text x="${W-P}" y="${y(pts[pts.length-1])-6}" font-size="12" text-anchor="end" fill="var(--foreground)">$${fmt(pts[pts.length-1],0)}</text></svg>`;
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x===b));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('hidden', p.id !== b.dataset.t));
+});
+render(); addEventListener('resize', render);
+</script>
+</body>
+</html>
